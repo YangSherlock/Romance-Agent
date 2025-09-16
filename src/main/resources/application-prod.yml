@@ -7,6 +7,7 @@ spring:
         options:
           model: qwen-flash
 
+
 # searchApi
 search-api:
   api-key: "7d101099-fb78-4c00-9933-36d802fe40e3"
