@@ -1,7 +1,0 @@
-spring:
-  application:
-    name: yu-image-search-mcp-server
-  profiles:
-    active: sse,local
-server:
-  port: 8127
