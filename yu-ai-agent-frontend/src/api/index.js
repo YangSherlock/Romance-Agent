@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-// 创建axios实例
+// Create axios instance
 const api = axios.create({
   baseURL: 'http://localhost:8123/api',
   timeout: 30000,
@@ -9,7 +9,7 @@ const api = axios.create({
   }
 })
 
-// 请求拦截器
+// Request interceptor
 api.interceptors.request.use(
   config => {
     return config
@@ -19,7 +19,7 @@ api.interceptors.request.use(
   }
 )
 
-// 响应拦截器
+// Response interceptor
 api.interceptors.response.use(
   response => {
     return response
@@ -30,13 +30,13 @@ api.interceptors.response.use(
   }
 )
 
-// AI恋爱大师SSE接口
+// AI Romance Master SSE API
 export const chatWithLoveAppSSE = (message, chatId) => {
   const url = `${api.defaults.baseURL}/ai/love_app/chat/sse?message=${encodeURIComponent(message)}&chatId=${chatId}`
   return new EventSource(url)
 }
 
-// AI超级智能体接口
+// AI Super Agent API
 export const chatWithManus = (message) => {
   const url = `${api.defaults.baseURL}/ai/manus/chat?message=${encodeURIComponent(message)}`
   return new EventSource(url)

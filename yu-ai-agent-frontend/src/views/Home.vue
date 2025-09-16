@@ -1,24 +1,24 @@
 <template>
   <div class="home">
-    <!-- 浮动爱心背景 -->
+    <!-- Floating heart background -->
     <div class="floating-hearts">
       <div class="heart" v-for="n in 12" :key="n" :style="getHeartStyle(n)">💖</div>
     </div>
     
     <div class="container">
-      <!-- 英雄区域 -->
+      <!-- Hero section -->
       <div class="hero-section">
         <div class="hero-content">
           <div class="logo-container">
             <div class="logo-heart">💕</div>
             <h1 class="title">
-              <span class="title-main">Yu AI Agent</span>
-              <span class="title-subtitle">智能恋爱助手</span>
+              <span class="title-main">Serendipity’s AI Romance Master</span>
+              <span class="title-subtitle">AI Romance Assistant</span>
             </h1>
           </div>
           <p class="subtitle">
             <span class="subtitle-icon">✨</span>
-            让AI成为您的贴心恋爱顾问
+            Let AI be your trusted romance advisor
             <span class="subtitle-icon">✨</span>
           </p>
           <div class="hero-decoration">
@@ -29,7 +29,7 @@
         </div>
       </div>
       
-      <!-- 应用网格 -->
+      <!-- App grid -->
       <div class="apps-grid">
         <div class="app-card love-card" @click="goToLoveApp">
           <div class="card-glow"></div>
@@ -39,18 +39,18 @@
               <div class="icon-sparkle">✨</div>
             </div>
           </div>
-          <h3 class="app-title">AI 恋爱大师</h3>
+          <h3 class="app-title">AI Romance Master</h3>
           <p class="app-description">
-            专业的恋爱咨询助手，为您提供贴心的情感建议和恋爱技巧，让爱情更加甜蜜美好
+            A professional romance counsel assistant offering heartfelt advice and dating tips to make your love life sweeter
           </p>
           <div class="app-features">
-            <span class="feature-tag">💌 情感咨询</span>
-            <span class="feature-tag">💐 恋爱技巧</span>
-            <span class="feature-tag">💖 关系维护</span>
+            <span class="feature-tag">💌 Emotional Counseling</span>
+            <span class="feature-tag">💐 Dating Tips</span>
+            <span class="feature-tag">💖 Relationship Care</span>
           </div>
           <button class="btn btn-love">
             <span class="btn-icon">💕</span>
-            开始甜蜜对话
+            Start Romantic Chat
             <span class="btn-sparkle">✨</span>
           </button>
         </div>
@@ -63,57 +63,57 @@
               <div class="icon-sparkle">⚡</div>
             </div>
           </div>
-          <h3 class="app-title">AI 超级智能体</h3>
+          <h3 class="app-title">AI Super Agent</h3>
           <p class="app-description">
-            强大的AI助手，可以帮助您解决各种问题和任务，提供专业智能的解决方案
+            A powerful AI assistant to help with diverse questions and tasks, delivering professional, intelligent solutions
           </p>
           <div class="app-features">
-            <span class="feature-tag">🧠 智能问答</span>
-            <span class="feature-tag">📝 任务助手</span>
-            <span class="feature-tag">🔍 知识搜索</span>
+            <span class="feature-tag">🧠 Smart Q&A</span>
+            <span class="feature-tag">📝 Task Assistant</span>
+            <span class="feature-tag">🔍 Knowledge Search</span>
           </div>
           <button class="btn btn-smart">
             <span class="btn-icon">🤖</span>
-            开始智能对话
+            Start Smart Chat
             <span class="btn-sparkle">⚡</span>
           </button>
         </div>
       </div>
       
-      <!-- 特性展示 -->
+      <!-- Features section -->
       <div class="features">
         <div class="features-header">
           <h2 class="features-title">
             <span class="title-decoration">💎</span>
-            为什么选择我们
+            Why Choose Us
             <span class="title-decoration">💎</span>
           </h2>
-          <p class="features-subtitle">体验前所未有的AI智能服务</p>
+          <p class="features-subtitle">Experience unprecedented AI-powered services</p>
         </div>
         
         <div class="features-grid">
           <div class="feature">
             <div class="feature-icon">⚡</div>
-            <h4>实时对话</h4>
-            <p>基于SSE技术的实时流式对话体验，让交流更加自然流畅</p>
+            <h4>Real-time Chat</h4>
+            <p>Real-time streaming via SSE for more natural and fluid conversation</p>
             <div class="feature-glow"></div>
           </div>
           <div class="feature">
             <div class="feature-icon">🎯</div>
-            <h4>专业智能</h4>
-            <p>针对不同场景优化的AI模型，提供精准专业的服务体验</p>
+            <h4>Professional Intelligence</h4>
+            <p>Scenario-optimized AI models provide precise, professional experiences</p>
             <div class="feature-glow"></div>
           </div>
           <div class="feature">
             <div class="feature-icon">🔒</div>
-            <h4>安全可靠</h4>
-            <p>严格保护您的隐私和数据安全，让您安心使用我们的服务</p>
+            <h4>Secure & Reliable</h4>
+            <p>Strict protection of your privacy and data so you can use with confidence</p>
             <div class="feature-glow"></div>
           </div>
         </div>
       </div>
       
-      <!-- 底部装饰 -->
+      <!-- Bottom decoration -->
       <div class="bottom-decoration">
         <div class="decoration-hearts">
           <span class="deco-heart">💕</span>
@@ -228,16 +228,17 @@ export default {
   flex-direction: column;
   align-items: center;
   gap: var(--space-sm);
+  background: rgba(0, 0, 0, 0.25);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .title-main {
   font-size: 4rem;
   font-weight: 800;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+  color: var(--text-white);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
   margin: 0;
 }
 

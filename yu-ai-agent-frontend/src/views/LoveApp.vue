@@ -1,26 +1,26 @@
 <template>
   <div class="chat-container">
-    <!-- 聊天头部 -->
+    <!-- Chat header -->
     <div class="chat-header">
       <div class="header-content">
         <button class="back-btn" @click="goBack">
-          ← 返回
+          ← Back
         </button>
         <div class="chat-info">
-          <h2>💕 AI 恋爱大师</h2>
-          <p>聊天ID: {{ chatId }}</p>
+          <h2>💕 AI Romance Master</h2>
+          <p>Chat ID: {{ chatId }}</p>
         </div>
 
       </div>
     </div>
 
-    <!-- 聊天消息区域 -->
+    <!-- Chat messages area -->
     <div class="chat-messages" ref="messagesContainer">
       <div class="welcome-message">
         <div class="ai-avatar">💕</div>
         <div class="message-content">
-          <p>你好！我是AI恋爱大师，很高兴为您提供情感咨询服务。</p>
-          <p>无论是恋爱技巧、情感困惑还是关系建议，我都会用心为您解答。</p>
+          <p>Hello! I'm the AI Romance Master, happy to provide relationship counseling.</p>
+          <p>Whether it's dating tips, emotional concerns, or relationship advice, I'm here to help.</p>
         </div>
       </div>
       
@@ -36,7 +36,7 @@
         </div>
       </div>
       
-      <!-- 加载指示器 -->
+      <!-- Loading indicator -->
       <div v-if="isLoading" class="message ai">
         <div class="message-content">
           <div class="typing-indicator">
@@ -48,14 +48,14 @@
       </div>
     </div>
 
-    <!-- 输入区域 -->
+    <!-- Input area -->
     <div class="chat-input">
       <div class="input-group">
         <input 
           v-model="inputMessage" 
           @keyup.enter="sendMessage" 
           :disabled="isLoading"
-          placeholder="请输入您的问题..." 
+          placeholder="Type your question..." 
           class="message-input"
         />
         <button 
@@ -63,7 +63,7 @@
           :disabled="isLoading || !inputMessage.trim()"
           class="send-btn"
         >
-          {{ isLoading ? '发送中...' : '发送' }}
+          {{ isLoading ? 'Sending...' : 'Send' }}
         </button>
       </div>
     </div>
@@ -94,7 +94,7 @@ export default {
   },
   methods: {
     initChat() {
-      // 生成聊天室ID
+      // Generate chat room ID
       this.chatId = 'love_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9)
       this.isConnected = true
     },
@@ -118,7 +118,7 @@ export default {
         this.scrollToBottom()
       })
       
-      // 建立SSE连接
+      // Establish SSE connection
       this.connectSSE(messageToSend)
     },
     
@@ -127,7 +127,7 @@ export default {
         this.eventSource = chatWithLoveAppSSE(message, this.chatId)
         
         this.eventSource.onopen = () => {
-          console.log('SSE连接已建立')
+          console.log('SSE connection established')
           this.isConnected = true
         }
         
@@ -140,40 +140,40 @@ export default {
               return
             }
             
-            // 累积AI回复内容
+            // Accumulate AI reply content
             this.currentAIMessage += data
             
-            // 更新或添加AI消息
+            // Update or add AI message
             this.updateAIMessage()
             
           } catch (error) {
-            console.error('解析SSE数据错误:', error)
+            console.error('Error parsing SSE data:', error)
           }
         }
         
         this.eventSource.onerror = (error) => {
-          console.error('SSE连接错误:', error)
+          console.error('SSE connection error:', error)
           this.isConnected = false
           this.isLoading = false
           this.closeConnection()
         }
         
       } catch (error) {
-        console.error('创建SSE连接失败:', error)
+        console.error('Failed to create SSE connection:', error)
         this.isLoading = false
         this.isConnected = false
       }
     },
     
     updateAIMessage() {
-      // 查找最后一条AI消息
+      // Find the last AI message
       const lastMessage = this.messages[this.messages.length - 1]
       
       if (lastMessage && lastMessage.type === 'ai' && lastMessage.isStreaming) {
-        // 更新现有消息
+        // Update existing message
         lastMessage.content = this.currentAIMessage
       } else {
-        // 添加新的AI消息
+        // Add new AI message
         this.messages.push({
           type: 'ai',
           content: this.currentAIMessage,
@@ -220,7 +220,7 @@ export default {
     },
     
     formatTime(timestamp) {
-      return new Date(timestamp).toLocaleTimeString('zh-CN', {
+      return new Date(timestamp).toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit'
       })
