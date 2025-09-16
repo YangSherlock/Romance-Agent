@@ -1,7 +1,7 @@
 ### CUSTOM ###
 application-local.yml
-application-prod.yml
 tmp
+application-prod.yml
 
 HELP.md
 target/
